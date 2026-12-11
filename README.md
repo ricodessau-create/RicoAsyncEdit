@@ -6,7 +6,7 @@ The project goal is full FAWE feature parity. This is not intended to be a reduc
 
 ## Project status
 
-**Initial build verified; compatibility work in progress.** The complete FAWE source tree is imported at upstream commit `547751987d11c881dbb9c9b997201d59345d`, including its Git history, GPL-3.0 license, and NOTICE. The first Java 25 clean build and automated tests passed in [GitHub Actions run #13](https://github.com/ricodessau-create/RicoAsyncEdit/actions/runs/48809305302). Paper 26.1.2, 26.2, and 26.3 have upstream adapter modules. Paper 26.4 has no adapter in this baseline. The generated JAR is an experimental test build, not a release; no runtime compatibility or complete FAWE-parity claim is made.
+**Initial build verified; compatibility work in progress.** The complete FAWE source tree is imported at upstream commit `547751987d11c881dbb9c9b997201d59345d`, including its Git history, GPL-3.0 license, and NOTICE. The first Java 25 clean build and automated tests passed in [GitHub Actions run #13](https://github.com/ricodessau-create/RicoAsyncEdit/actions/runs/48809305302). Paper 26.1.2, 26.2, and 26.3 have upstream adapter modules. A first-pass 26.4 adapter module and source port now exist, but they are copied from 26.3 as a compilation starting point and are not yet validated against 26.4 internals. The generated JAR is an experimental test build, not a release; no runtime compatibility or complete FAWE-parity claim is made.
 
 ## Non-negotiable goals
 
