@@ -12,7 +12,7 @@ Assessment date: 2026-12-11
 - Recursive tree: 2,550 entries (1,992 files and 558 directories) at the assessed commit.
 - Top-level project areas include `worldedit-bukkit`, `worldedit-core`, `worldedit-cli`, `worldedit-libs`, `worldedit-fabric`, `worldedit-forge`, `worldedit-mod`, and `worldedit-sponge`.
 
-The complete upstream repository must be retained for provenance, feature parity, shared libraries, and upstream build logic. The first server deliverable will target Paper, but modules must not be deleted merely because they are not part of the Paper runtime.
+The complete upstream repository and Git history have been imported into `ricodessau-create/RicoAsyncEdit` as merge commit `102a99bd7a6d92b34c8e88c9a0c98575c56f3aca`, with upstream commit `547751987d11c881dbb9c9b997201d59345d459d` as its second parent. The import contains 2,559 tree entries and retains `LICENSE.txt` and `NOTICE.txt`. The upstream CI workflows are archived under `ci/upstream-workflows/`; RicoAsyncEdit has its own Java 25 build workflow. The first server deliverable will target Paper, but modules must not be deleted merely because they are not part of the Paper runtime.
 
 ## Compatibility finding
 
@@ -30,10 +30,10 @@ The upstream `LICENSE.txt` identifies the WorldEdit codebase as GNU General Publ
 
 ## Next technical actions
 
-1. Import/fork the full upstream Git repository with history; do not download a source ZIP.
-2. Keep the upstream commit above as the initial baseline or record a newer commit if the fork is created later.
-3. Build the unmodified upstream baseline first.
-4. Inventory every Bukkit adapter and trace the 26.3 adapter's implementation and tests.
+1. Build the imported upstream baseline with Java 25 and fix only verified build integration issues.
+2. Keep the upstream commit above as the initial baseline and record every downstream change.
+3. Trace the existing 26.3 adapter and map every version-specific NMS dependency.
+4. Compare the 26.3 adapter's referenced NMS/API classes with Paper 26.4 and implement a dedicated 26.4 adapter.
 5. Validate the existing 26.1, 26.2, and 26.3 adapters against pinned Paper builds.
-6. Implement the 26.4 adapter, including API/NMS changes and safe chunk/world scheduling.
+6. Validate 26.4 startup, chunk/block mutation, NBT/block entities, entities, lighting, biome handling, scheduling, and shutdown.
 7. Run the full regression suite on all four versions before adding RicoAsyncEdit-specific features.
