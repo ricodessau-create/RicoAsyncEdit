@@ -6,14 +6,14 @@ The project goal is full FAWE feature parity. This is not intended to be a reduc
 
 ## Project status
 
-**Bootstrap / upstream import pending.** The repository exists and the project scope is defined, but the upstream FAWE source tree has not yet been imported. No compatibility or feature-completeness claim is made until the code is imported, built, and tested against a concrete Paper 26.4 build.
+**Bootstrap / upstream import pending.** The repository exists and the project scope is defined, but the upstream FAWE source tree has not yet been imported. No compatibility or feature-completeness claim is made until the complete source is imported, built, and tested against pinned Paper builds for 26.1, 26.2, 26.3, and 26.4.
 
 ## Non-negotiable goals
 
 - Preserve the complete upstream FAWE and WorldEdit feature set, including commands, tools, brushes, masks, patterns, clipboard and schematic formats, history, integrations, permissions, configuration, and APIs.
 - Keep upstream functionality and fixes traceable; do not silently remove or weaken existing behavior.
 - Add RicoAsyncEdit improvements in isolated, testable modules.
-- Support Paper 26.4 using the supported Paper API wherever possible; isolate version-specific internals behind adapters.
+- Support Paper 26.1, 26.2, 26.3, and 26.4 using supported Paper APIs wherever possible; isolate version-specific internals behind adapters.
 - Never access unsafe server/world state from arbitrary asynchronous threads. Follow Paper's threading and scheduling contracts.
 - Publish reproducible builds and test reports. A successful compilation alone is not a stability claim.
 
