@@ -41,6 +41,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp .github/workflows/import-fawe-upstream.yml /tmp/rico-import-workflow.yml
           git merge --no-ff --no-commit --allow-unrelated-histories -X theirs upstream/main || true
           while IFS= read -r path; do
             if git cat-file -e "upstream/main:$path" 2>/dev/null; then
@@ -54,8 +55,15 @@ jobs:
             echo "Unresolved merge conflicts remain."
             exit 1
           fi
+          mkdir -p ci/upstream-workflows
+          if [ -d .github/workflows ]; then
+            find .github/workflows -maxdepth 1 -type f ! -name import-fawe-upstream.yml -exec cp {} ci/upstream-workflows/ \\;
+          fi
+          rm -rf .github/workflows
+          mkdir -p .github/workflows
+          cp /tmp/rico-import-workflow.yml .github/workflows/import-fawe-upstream.yml
           cp docs/RICOASYNCEDIT-PROJECT.md README.md
-          git add README.md
+          git add -A
           git commit -m "Import complete FastAsyncWorldEdit upstream history"
 
       - name: Push imported source to main
