@@ -31,7 +31,7 @@ Each item must be mapped to upstream implementation, downstream changes (if any)
 
 ## Gate 2 — Paper 26.1–26.4 compatibility
 
-- [ ] Pin an exact Paper build for each supported minor version: 26.1, 26.2, 26.3, and 26.4.
+- [ ] Pin an exact Paper build for each supported target: 26.1.2 (26.1 line), 26.2, 26.3, and 26.4.
 - [ ] Keep one shared engine and isolate version-specific API/NMS code in adapters.
 - [ ] Pin JDK 25 and the upstream Gradle wrapper/toolchain after verifying each target.
 - [ ] Resolve API and implementation changes without broad unsafe reflection.
@@ -66,7 +66,7 @@ Only after parity and regression baselines are measurable:
 
 - [ ] Full feature matrix reviewed.
 - [ ] No known critical data-loss or server-crash defects.
-- [ ] Paper 26.4 compatibility suite passes on documented builds.
+- [ ] Paper 26.1.2, 26.2, 26.3, and 26.4 compatibility suites pass on documented builds.
 - [ ] Reproducible release artifact and checksums.
 - [ ] Source, licenses, notices, changelog, and installation documentation published.
 
