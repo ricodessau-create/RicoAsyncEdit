@@ -1,10 +1,10 @@
-name: FastAsyncWorldEdit
+name: RicoAsyncEdit
 main: com.sk89q.worldedit.bukkit.WorldEditPlugin
 version: "${internalVersion}"
 load: STARTUP
 api-version: 1.21
 softdepend: [ Vault ]
-provides: [ WorldEdit, RicoAsyncEdit ]
+provides: [ WorldEdit, FastAsyncWorldEdit, RicoAsyncEdit ]
 website: https://github.com/ricodessau-create/RicoAsyncEdit
 description: RicoAsyncEdit is a full-featured, asynchronous WorldEdit continuation for builders, large networks and developers.
 authors: [ Empire92, MattBDev, IronApollo, dordsor21, NotMyFault, SirYwell ]
