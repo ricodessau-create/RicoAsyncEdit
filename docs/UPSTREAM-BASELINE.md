@@ -20,7 +20,7 @@ The upstream `settings.gradle.kts` at this commit includes Bukkit adapters for:
 
 `1_21`, `1_21_4`, `1_21_5`, `1_21_6`, `1_21_9`, `1_21_11`, `26.1`, `26.2`, and `26.3`.
 
-There is no `26.4` adapter in that upstream build configuration. The 26.4 work must therefore be implemented and tested as a new compatibility adapter (or the upstream adapter strategy must be deliberately refactored), not achieved by changing a version string.
+The upstream build already lists adapters for 26.1, 26.2, and 26.3, but no 26.4 adapter. RicoAsyncEdit's target is the complete range 26.1–26.4 inclusive. We should preserve and validate the three existing adapter lines, then implement and test a 26.4 adapter (or deliberately refactor the adapter strategy). Support must not be claimed for any minor version until its exact Paper build passes the compatibility suite.
 
 Paper's current developer guidance specifies the 26.4 API coordinate pattern and Java 25 toolchain. Pin a concrete Paper 26.4 build in CI rather than relying on an unbounded version for release validation.
 
@@ -34,5 +34,6 @@ The upstream `LICENSE.txt` identifies the WorldEdit codebase as GNU General Publ
 2. Keep the upstream commit above as the initial baseline or record a newer commit if the fork is created later.
 3. Build the unmodified upstream baseline first.
 4. Inventory every Bukkit adapter and trace the 26.3 adapter's implementation and tests.
-5. Implement the 26.4 adapter, including API/NMS changes and safe chunk/world scheduling.
-6. Run the full regression suite before adding RicoAsyncEdit-specific features.
+5. Validate the existing 26.1, 26.2, and 26.3 adapters against pinned Paper builds.
+6. Implement the 26.4 adapter, including API/NMS changes and safe chunk/world scheduling.
+7. Run the full regression suite on all four versions before adding RicoAsyncEdit-specific features.
