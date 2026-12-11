@@ -129,8 +129,8 @@ public class WorldEditPlugin extends JavaPlugin {
         for (Plugin p : plugins) {
             if (p.getName().equals("WorldEdit")) {
                 LOGGER.warn(
-                        "You installed WorldEdit alongside FastAsyncWorldEdit. That is unneeded and will cause unforeseen issues, " +
-                                "because FastAsyncWorldEdit already provides WorldEdit. " +
+                        "You installed WorldEdit alongside RicoAsyncEdit. That is unneeded and will cause unforeseen issues, " +
+                                "because RicoAsyncEdit already provides WorldEdit. " +
                                 "Stop your server and delete the 'worldedit-bukkit' jar from your plugins folder.");
             }
         }
@@ -253,7 +253,7 @@ public class WorldEditPlugin extends JavaPlugin {
         } else {
             //FAWE start
             LOGGER.warn(
-                    "Server reload detected. This may cause various issues with FastAsyncWorldEdit and dependent plugins. Reloading the server is not advised.");
+                    "Server reload detected. This may cause various issues with RicoAsyncEdit and dependent plugins. Reloading the server is not advised.");
             LOGGER.warn("For more information why reloading is bad, see https://madelinemiller.dev/blog/problem-with-reload/");
             //FAWE end
             try {
@@ -427,8 +427,8 @@ public class WorldEditPlugin extends JavaPlugin {
                 LOGGER.warn(e.getMessage());
             } else {
                 //FAWE start - Identify as FAWE
-                LOGGER.info("FastAsyncWorldEdit could not find a Bukkit adapter for this MC version, "
-                        + "but it seems that you have another implementation of FastAsyncWorldEdit installed ({}) "
+                LOGGER.info("RicoAsyncEdit could not find a Bukkit adapter for this MC version, "
+                        + "but it seems that you have another implementation of RicoAsyncEdit installed ({}) "
                         + "that handles the world editing.", platform.getPlatformName());
                 //FAWE end
             }
