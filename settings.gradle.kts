@@ -37,7 +37,7 @@ if (!File("$rootDir/.git").exists()) {
 
 logger.lifecycle("""
 *******************************************
- You are building FastAsyncWorldEdit!
+ You are building RicoAsyncEdit!
 
  If you encounter trouble:
  1) Read COMPILING.adoc if you haven't yet
