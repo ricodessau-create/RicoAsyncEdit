@@ -1,0 +1,1 @@
+This branch intentionally triggers the controlled full-history FAWE import workflow. The workflow merges upstream/main into RicoAsyncEdit/main and preserves the RicoAsyncEdit project brief.
