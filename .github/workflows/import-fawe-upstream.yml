@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - run-fawe-import
+      - run-fawe-import-v2
   workflow_dispatch:
     inputs:
       confirm:
