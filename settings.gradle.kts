@@ -49,7 +49,7 @@ logger.lifecycle("""
 *******************************************
 """)
 
-rootProject.name = "FastAsyncWorldEdit"
+rootProject.name = "RicoAsyncEdit"
 
 includeBuild("build-logic")
 
