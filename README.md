@@ -1,6 +1,6 @@
 # RicoAsyncEdit
 
-**RicoAsyncEdit** is an independent downstream continuation of [FastAsyncWorldEdit (FAWE)](https://github.com/IntellectualSites/FastAsyncWorldEdit), targeting **Paper / Minecraft Java 26.4**.
+**RicoAsyncEdit** is an independent downstream continuation of [FastAsyncWorldEdit (FAWE)](https://github.com/IntellectualSites/FastAsyncWorldEdit), targeting **Paper / Minecraft Java 26.1, 26.2, 26.3, and 26.4**.
 
 The project goal is full FAWE feature parity. This is not intended to be a reduced WorldEdit clone.
 
@@ -39,7 +39,7 @@ These additions must not compromise FAWE behavior, data integrity, or compatibil
 
 ## Build and compatibility
 
-The target baseline is Paper 26.4 and Java 25, subject to verification against the selected Paper build. See [Paper's project setup documentation](https://docs.papermc.io/paper/dev/project-setup/) and [Paper's getting-started requirements](https://docs.papermc.io/paper/getting-started/).
+The supported target range is Paper 26.1 through 26.4 inclusive. Each Minecraft minor version must be validated against a pinned Paper build and have a matching version adapter where required. The shared engine should remain common; version-specific API/NMS code belongs in isolated adapters. Java 25 is the intended toolchain, subject to verification against each pinned Paper build. See [Paper's project setup documentation](https://docs.papermc.io/paper/dev/project-setup/) and [Paper's getting-started requirements](https://docs.papermc.io/paper/getting-started/).
 
 There is no distributable JAR until the upstream source import and build pipeline are in place.
 
