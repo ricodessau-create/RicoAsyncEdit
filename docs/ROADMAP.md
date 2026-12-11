@@ -29,14 +29,16 @@ Inventory and map upstream code, commands, permissions, configuration keys, APIs
 
 Each item must be mapped to upstream implementation, downstream changes (if any), and automated/manual test evidence. Do not mark an item complete based only on the command existing.
 
-## Gate 2 — Paper 26.4 compatibility
+## Gate 2 — Paper 26.1–26.4 compatibility
 
-- [ ] Pin an exact Paper 26.4 build for CI.
-- [ ] Pin JDK 25 and the upstream Gradle wrapper/toolchain.
+- [ ] Pin an exact Paper build for each supported minor version: 26.1, 26.2, 26.3, and 26.4.
+- [ ] Keep one shared engine and isolate version-specific API/NMS code in adapters.
+- [ ] Pin JDK 25 and the upstream Gradle wrapper/toolchain after verifying each target.
 - [ ] Resolve API and implementation changes without broad unsafe reflection.
-- [ ] Verify registries, block states, item types, biomes, entities, NBT and serialization.
-- [ ] Verify chunk loading, mutation, lighting, entities, and scheduler/thread ownership.
-- [ ] Run startup, shutdown, reload-policy, and plugin integration tests.
+- [ ] Verify registries, block states, item types, biomes, entities, NBT and serialization on every target.
+- [ ] Verify chunk loading, mutation, lighting, entities, and scheduler/thread ownership on every target.
+- [ ] Run startup, shutdown, reload-policy, and plugin integration tests for every target.
+- [ ] Run the same command, schematic, history, and editing regression suite against all four Paper targets.
 
 ## Gate 3 — Regression and stability
 
