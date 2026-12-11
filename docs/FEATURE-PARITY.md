@@ -1,6 +1,6 @@
 # FAWE feature parity tracking
 
-This is the tracking index for the full upstream feature set. The authoritative inventory must be generated from the exact imported upstream commit, including command registrations, permission nodes, configuration defaults, public API, formats, and integrations.
+This is the tracking index for the full upstream feature set. The complete upstream source is present at commit `547751987d11c881dbb9c9b997201d59345d459d`; implementation has not yet been individually inventoried or validated. The authoritative inventory must cover command registrations, permission nodes, configuration defaults, public API, formats, and integrations.
 
 | Feature family | Inventory | Port/compatibility | Tests | Status |
 |---|---:|---:|---:|---|
@@ -23,7 +23,7 @@ This is the tracking index for the full upstream feature set. The authoritative 
 - **Not assessed:** upstream implementation has not yet been inventoried.
 - **Mapped:** exact upstream implementation and expected behavior are recorded.
 - **Adapted:** compatibility changes exist but are not yet fully validated.
-- **Verified:** automated tests and documented Paper 26.4 integration tests pass.
+- **Verified:** automated tests and documented integration tests pass on Paper 26.1.2, 26.2, 26.3, and 26.4.
 - **Regressed:** a previously verified behavior no longer passes.
 
 Do not infer parity from a successful build or a short manual smoke test.
