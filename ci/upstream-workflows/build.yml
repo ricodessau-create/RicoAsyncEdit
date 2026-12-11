@@ -18,7 +18,7 @@ jobs:
   build:
     name: Java 25 / Gradle build
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
