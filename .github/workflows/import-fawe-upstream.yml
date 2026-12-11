@@ -1,0 +1,52 @@
+name: Import FAWE upstream history
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type IMPORT-FAWE to confirm the full upstream merge"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fawe-upstream-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    if: ${{ inputs.confirm == 'IMPORT-FAWE' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout RicoAsyncEdit
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Verify preserved project brief
+        run: test -s docs/RICOASYNCEDIT-PROJECT.md
+
+      - name: Fetch complete FAWE history
+        run: |
+          git remote add upstream https://github.com/IntellectualSites/FastAsyncWorldEdit.git
+          git fetch --no-tags upstream main
+
+      - name: Merge upstream source and history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-ff --no-commit --allow-unrelated-histories -X theirs upstream/main
+          cp docs/RICOASYNCEDIT-PROJECT.md README.md
+          git add README.md
+          git commit -m "Import complete FastAsyncWorldEdit upstream history"
+
+      - name: Push imported source to main
+        run: git push origin HEAD:main
+
+      - name: Record imported upstream revision
+        run: |
+          echo "Imported upstream commit: $(git rev-parse upstream/main)"
+          echo "RicoAsyncEdit merge commit: $(git rev-parse HEAD)"
