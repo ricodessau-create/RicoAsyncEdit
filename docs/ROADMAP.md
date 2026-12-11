@@ -6,9 +6,10 @@
 - [x] Record the exact upstream baseline commit SHA (`547751987d11c881dbb9c9b997201d59345d459d`).
 - [x] Preserve upstream licenses, notices, authorship, and attribution (`LICENSE.txt` and `NOTICE.txt` are present).
 - [ ] Verify the repository's license obligations before distributing modified binaries/source.
-- [x] Add a Java 25 Gradle build/test workflow; first successful CI execution is still pending.
+- [x] Add a Java 25 Gradle build/test workflow.
+- [x] Complete the first successful clean build and automated test run (Actions run #13).
 
-**Status:** Source/history import and licensing baseline are complete. The unmodified source has not yet passed a build in RicoAsyncEdit; this gate remains open until CI is green.
+**Status:** Source/history import and the first complete Java 25 build are verified. Runtime compatibility, release licensing review and feature validation remain open.
 
 ## Gate 1 — Complete feature inventory
 
@@ -31,9 +32,10 @@ Each item must be mapped to upstream implementation, downstream changes (if any)
 
 ## Gate 2 — Paper 26.1–26.4 compatibility
 
-- [ ] Pin an exact Paper build for each target: 26.1.2, 26.2, 26.3, and 26.4. The upstream 26.4 adapter does not exist yet.
-- [x] Preserve the upstream shared engine and adapter-module architecture; 26.4 adapter implementation remains open.
-- [ ] Pin JDK 25 and the upstream Gradle wrapper/toolchain after verifying each target.
+- [ ] Pin and test an exact Paper build for each target: 26.1.2, 26.2, 26.3, and 26.4.
+- [x] Preserve the shared engine and adapter-module architecture.
+- [x] Compile with Java 25 in CI.
+- [ ] Implement the missing 26.4 adapter; the imported upstream baseline contains adapters for 26.1, 26.2 and 26.3 only.
 - [ ] Resolve API and implementation changes without broad unsafe reflection.
 - [ ] Verify registries, block states, item types, biomes, entities, NBT and serialization on every target.
 - [ ] Verify chunk loading, mutation, lighting, entities, and scheduler/thread ownership on every target.
