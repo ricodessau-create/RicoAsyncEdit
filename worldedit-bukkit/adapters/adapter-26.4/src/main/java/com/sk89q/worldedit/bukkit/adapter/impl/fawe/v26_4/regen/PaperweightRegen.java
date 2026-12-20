@@ -162,8 +162,6 @@ public class PaperweightRegen extends Regenerator {
                         originalServerWorld.dimensionTypeRegistration(),
                         originalServerWorld.getChunkSource().getGenerator()
                 ),
-                originalServerWorld.isDebug(),
-                seed,
                 ImmutableList.of(),
                 false,
                 levelStemResourceKey,
@@ -180,11 +178,11 @@ public class PaperweightRegen extends Regenerator {
                     ) : null;
 
             @Override
-            public @Nonnull Holder<Biome> getUncachedNoiseBiome(int biomeX, int biomeY, int biomeZ) {
+            public @Nonnull Holder<Biome> getUncachedBiome(int biomeX, int biomeY, int biomeZ) {
                 if (options.hasBiomeType()) {
                     return singleBiome;
                 }
-                return super.getUncachedNoiseBiome(biomeX, biomeY, biomeZ);
+                return super.getUncachedBiome(biomeX, biomeY, biomeZ);
             }
 
             @Override

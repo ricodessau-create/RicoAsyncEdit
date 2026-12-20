@@ -118,14 +118,8 @@ public class FaweBlockStateListPopulator extends BlockStateListPopulator {
 
     @Override
     @Nonnull
-    public BiomeManager getBiomeManager() {
-        return world.getBiomeManager();
-    }
-
-    @Override
-    @Nonnull
-    public Holder<Biome> getUncachedNoiseBiome(final int biomeX, final int biomeY, final int biomeZ) {
-        return world.getUncachedNoiseBiome(biomeX, biomeY, biomeZ);
+    public Holder<Biome> getUncachedBiome(final int biomeX, final int biomeY, final int biomeZ) {
+        return world.getUncachedBiome(biomeX, biomeY, biomeZ);
     }
 
     @Override

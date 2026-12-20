@@ -58,7 +58,7 @@ public class LinValueOutput implements ValueOutput {
         switch (result) {
             case DataResult.Success<LinTag<?>> success -> this.collector.put(key, PendingEntry.ofTag(success.value()));
             case DataResult.Error<LinTag<?>> error -> {
-                this.problemReporter.report(() -> "Failed to encode value '" + value + "' to field '" + key + "': " + error.message());
+                this.problemReporter.report(LinProblem.error("Failed to encode value '" + value + "' to field '" + key + "': " + error.message()));
                 error.partialValue().ifPresent(tag -> this.collector.put(key, PendingEntry.ofTag(tag)));
             }
         }
@@ -81,7 +81,7 @@ public class LinValueOutput implements ValueOutput {
                 }
             }
             case DataResult.Error<LinTag<?>> error -> {
-                this.problemReporter.report(() -> "Failed to merge value '" + value + "' to an object: " + error.message());
+                this.problemReporter.report(LinProblem.error("Failed to merge value '" + value + "' to an object: " + error.message()));
                 error.partialValue().filter(tag -> tag instanceof LinCompoundTag)
                         .ifPresent(tag -> merge((LinCompoundTag) tag));
             }
@@ -258,7 +258,7 @@ public class LinValueOutput implements ValueOutput {
             switch (dataResult) {
                 case DataResult.Success<LinTag<?>> success -> this.list.add(PendingEntry.ofTag(success.value()));
                 case DataResult.Error<LinTag<?>> error -> {
-                    this.problemReporter.report(() -> "Failed to append value '" + value + "' to list '" + this.name + "':" + error.message());
+                    this.problemReporter.report(LinProblem.error("Failed to append value '" + value + "' to list '" + this.name + "':" + error.message()));
                     error.partialValue().map(PendingEntry::ofTag).ifPresent(list::add);
                 }
             }

@@ -26,7 +26,7 @@ import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.chunk.UpgradeData;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.gameevent.GameEventListenerRegistry;
-import net.minecraft.world.level.levelgen.BelowZeroRetrogen;
+import net.minecraft.world.level.levelgen.RetroGen;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.blending.BlendingData;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -519,13 +519,13 @@ public final class PaperweightChunkAccessProxy extends ChunkAccess {
     }
 
     @Override
-    public @Nonnull Holder<Biome> getNoiseBiome(final int x, final int y, final int z) {
-        return parent.getNoiseBiome(x, y, z);
+    public @Nonnull Holder<Biome> getBiome(final int x, final int y, final int z) {
+        return parent.getBiome(x, y, z);
     }
 
     @Override
-    public void fillBiomesFromNoise(final @Nonnull BiomeResolver resolver) {
-        parent.fillBiomesFromNoise(resolver);
+    public void fillBiomes(final @Nonnull BiomeResolver resolver) {
+        parent.fillBiomes(resolver);
     }
 
     public boolean hasAnyStructureReferences() {
@@ -533,8 +533,8 @@ public final class PaperweightChunkAccessProxy extends ChunkAccess {
     }
 
     @Override
-    public @Nullable BelowZeroRetrogen getBelowZeroRetrogen() {
-        return parent.getBelowZeroRetrogen();
+    public @Nullable RetroGen getRetroGen() {
+        return parent.getRetroGen();
     }
 
     @Override

@@ -14,3 +14,9 @@ net.minecraft.world.level.WorldGenLevel
 net.minecraft.world.level.Level
 net.minecraft.world.level.storage.ValueInput
 net.minecraft.world.level.storage.ValueOutput
+net.minecraft.world.level.material.Fluid
+net.minecraft.world.level.material.FlowingFluid
+net.minecraft.world.level.material.WaterFluid
+net.minecraft.world.level.material.LavaFluid
+net.minecraft.world.level.levelgen.WorldGenSettings
+net.minecraft.world.level.levelgen.RetroGen

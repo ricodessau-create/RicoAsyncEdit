@@ -652,11 +652,10 @@ public final class PaperweightFaweAdapter extends FaweAdapter<net.minecraft.nbt.
                         serverLevel.getStructureTemplateManager(),
                         serverLevel.getSeed(),
                         chunkPos,
-                        0,
                         populator,
                         biome -> true
                 );
-                if (!structureStart.isValid()) {
+                if (structureStart.getPieces().isEmpty()) {
                     return null;
                 } else {
                     BoundingBox boundingBox = structureStart.getBoundingBox();

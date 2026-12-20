@@ -54,7 +54,7 @@ final class PaperweightLoggingProblemReporter implements ProblemReporter, AutoCl
 
     @Override
     public void close() {
-        if (!delegate.isEmpty()) {
+        if (delegate.hasAnyProblems()) {
             LOGGER.warn("Problems were reported during {}: {}", contextSupplier.get(), delegate.getTreeReport());
         }
     }

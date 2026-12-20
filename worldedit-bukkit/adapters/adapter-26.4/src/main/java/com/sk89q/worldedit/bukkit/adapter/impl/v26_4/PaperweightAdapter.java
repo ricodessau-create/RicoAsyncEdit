@@ -174,7 +174,6 @@ import org.enginehub.linbus.tree.LinShortTag;
 import org.enginehub.linbus.tree.LinStringTag;
 import org.enginehub.linbus.tree.LinTag;
 import org.enginehub.linbus.tree.LinTagType;
-import org.spigotmc.SpigotConfig;
 import org.spigotmc.WatchdogThread;
 
 import java.lang.ref.WeakReference;
@@ -269,13 +268,6 @@ public final class PaperweightAdapter implements BukkitImplAdapter<Tag> {
             }
         }
         this.watchdog = watchdog;
-
-        try {
-            Class.forName("org.spigotmc.SpigotConfig");
-            SpigotConfig.config.set("world-settings.worldeditregentempworld.verbose", false);
-        } catch (ClassNotFoundException ignored) {
-            // It's fine if we couldn't set it
-        }
     }
 
     @Override
@@ -426,7 +418,7 @@ public final class PaperweightAdapter implements BukkitImplAdapter<Tag> {
         final ServerLevel handle = craftWorld.getHandle();
         LevelChunk chunk = handle.getChunk(x >> 4, z >> 4);
 
-        return biomeTypeFromNMSCache.computeIfAbsent(chunk.getNoiseBiome(x >> 2, y >> 2, z >> 2), b -> BiomeType.REGISTRY.get(b.unwrapKey().orElseThrow().identifier().toString()));
+        return biomeTypeFromNMSCache.computeIfAbsent(chunk.getBiome(x >> 2, y >> 2, z >> 2), b -> BiomeType.REGISTRY.get(b.unwrapKey().orElseThrow().identifier().toString()));
     }
 
     @Override
@@ -773,8 +765,6 @@ public final class PaperweightAdapter implements BukkitImplAdapter<Tag> {
                             originalWorld.dimensionTypeRegistration(),
                             originalWorld.getChunkSource().getGenerator()
                     ),
-                    originalWorld.isDebug(),
-                    originalWorld.getSeed(),
                     List.of(),
                     false,
                     worldDimKey,
@@ -856,7 +846,7 @@ public final class PaperweightAdapter implements BukkitImplAdapter<Tag> {
             }
             extent.setBlock(vec, state.toBaseBlock());
             if (options.shouldRegenBiomes()) {
-                Biome origBiome = chunk.getNoiseBiome(vec.x(), vec.y(), vec.z()).value();
+                Biome origBiome = chunk.getBiome(vec.x(), vec.y(), vec.z()).value();
                 BiomeType adaptedBiome = adapt(serverWorld, origBiome);
                 if (adaptedBiome != null) {
                     extent.setBiome(vec, adaptedBiome);
@@ -1016,11 +1006,11 @@ public final class PaperweightAdapter implements BukkitImplAdapter<Tag> {
                     structureRegistry.wrapAsHolder(structure), originalWorld.dimension(), originalWorld.registryAccess(),
                     chunkManager.getGenerator(), chunkManager.getGenerator().getBiomeSource(),
                     randomState.createClimateSampler(SamplerContext.builder().enableCaches().build()), randomState,
-                    originalWorld.getStructureTemplateManager(), originalWorld.getSeed(), chunkPos, 0,
+                    originalWorld.getStructureTemplateManager(), originalWorld.getSeed(), chunkPos,
                     proxyLevel.level(), biome -> true
             );
 
-            if (!structureStart.isValid()) {
+            if (structureStart.getPieces().isEmpty()) {
                 return false;
             } else {
                 BoundingBox boundingBox = structureStart.getBoundingBox();

@@ -50,7 +50,7 @@ public class LinValueInput implements ValueInput {
         return Optional
                 .ofNullable(tagOrNull)
                 .map(tag -> codec.parse(this.context.ops(), tag))
-                .flatMap(result -> result.resultOrPartial(error -> this.problemReporter.report(() -> "Failed to decode value '" + tagOrNull + "' from field '" + key + "': " + error)));
+                .flatMap(result -> result.resultOrPartial(error -> this.problemReporter.report(LinProblem.error("Failed to decode value '" + tagOrNull + "' from field '" + key + "': " + error))));
     }
 
     @Override
@@ -58,7 +58,7 @@ public class LinValueInput implements ValueInput {
         return this.context.ops()
                 .getMap(this.input)
                 .flatMap(mapLike -> mapCodec.decode(this.context.ops(), mapLike))
-                .resultOrPartial(error -> this.problemReporter.report(() -> "Failed to decode from map: " + error));
+                .resultOrPartial(error -> this.problemReporter.report(LinProblem.error("Failed to decode from map: " + error)));
     }
 
     @Override
@@ -250,7 +250,7 @@ public class LinValueInput implements ValueInput {
                                     compoundTag
                             );
                         }
-                        this.problemReporter.report(() -> "Expected list '" + this.name + "' to contain at index " + index + " value of type " + LinTagType.compoundTag() + ", but got " + tag.type());
+                        this.problemReporter.report(LinProblem.error("Expected list '" + this.name + "' to contain at index " + index + " value of type " + LinTagType.compoundTag() + ", but got " + tag.type()));
                         return null;
                     }
             ).filter(Objects::nonNull);
@@ -274,7 +274,7 @@ public class LinValueInput implements ValueInput {
                                     compoundTag
                             );
                         }
-                        problemReporter.report(() -> "Expected list '" + name + "' to contain at index " + index + " value of type " + LinTagType.compoundTag() + ", but got " + tag.type());
+                        problemReporter.report(LinProblem.error("Expected list '" + name + "' to contain at index " + index + " value of type " + LinTagType.compoundTag() + ", but got " + tag.type()));
                     }
                     return this.endOfData();
                 }
@@ -296,7 +296,7 @@ public class LinValueInput implements ValueInput {
             return Streams.mapWithIndex(
                     this.list.value().stream(), (tag, index) -> this.codec
                             .parse(this.context.ops(), tag)
-                            .resultOrPartial(error -> this.problemReporter.report(() -> "Failed to decode value '" + tag + "' from field '" + name + "' at index " + index + ": " + error))
+                            .resultOrPartial(error -> this.problemReporter.report(LinProblem.error("Failed to decode value '" + tag + "' from field '" + name + "' at index " + index + ": " + error)))
                             .orElse(null)
             ).filter(Objects::nonNull);
         }
@@ -315,7 +315,7 @@ public class LinValueInput implements ValueInput {
                                 case DataResult.Success<T> success:
                                     return success.value();
                                 case DataResult.Error<T> error:
-                                    problemReporter.report(() -> "Failed to decode value '" + tag + "' from field '" + name + "' at index " + index + ":" + " " + error);
+                                    problemReporter.report(LinProblem.error("Failed to decode value '" + tag + "' from field '" + name + "' at index " + index + ":" + " " + error));
                                     if (error.partialValue().isEmpty()) {
                                         continue;
                                     }
