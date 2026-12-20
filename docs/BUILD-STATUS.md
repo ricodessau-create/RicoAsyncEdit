@@ -15,6 +15,13 @@
 
 The successful build proves that the current source compiles and its automated build tests pass. It does **not** prove that the plugin starts on a live Paper server, that every FAWE feature works, or that Paper 26.1–26.4 is supported.
 
+## Paper 26.4 adapter build
+
+- Branch: `adapter-26.4`, run [50659950650](https://github.com/ricodessau-create/RicoAsyncEdit/actions/runs/50659950650), Java 25, `./gradlew clean build --no-daemon`: **successful** (includes `adapter-26.4`, compiled against Paper dev bundle `26.4.build.71-alpha`).
+- `RicoAsyncEdit-Paper-2.16.4-SNAPSHOT.jar` SHA-256: `ea58e971b0c43c6747afa0d1077e85d76ba1e45afd60eed6876b696a56e19acb`
+- `RicoAsyncEdit-Bukkit-2.16.4-SNAPSHOT.jar` SHA-256: `89aa14e0312496ae1f0826b427eaf3693167e37f971c12b355fb01b8a50f63be`
+- `adapter-26.4` has no unit tests yet (`test NO-SOURCE`). No live 26.4 server run has been done.
+
 ## Remaining verification
 
 - Start and stop the generated Paper JAR on real Paper servers.

@@ -35,7 +35,7 @@ Each item must be mapped to upstream implementation, downstream changes (if any)
 - [ ] Pin and test an exact Paper build for each target: 26.1.2, 26.2, 26.3, and 26.4.
 - [x] Preserve the shared engine and adapter-module architecture.
 - [x] Compile with Java 25 in CI.
-- [ ] Implement the missing 26.4 adapter; the imported upstream baseline contains adapters for 26.1, 26.2 and 26.3 only.
+- [x] Implement the missing 26.4 adapter (compiles and builds on CI; runtime validation still open).
 - [ ] Resolve API and implementation changes without broad unsafe reflection.
 - [ ] Verify registries, block states, item types, biomes, entities, NBT and serialization on every target.
 - [ ] Verify chunk loading, mutation, lighting, entities, and scheduler/thread ownership on every target.
