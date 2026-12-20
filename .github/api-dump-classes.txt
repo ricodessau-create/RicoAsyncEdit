@@ -1,0 +1,16 @@
+net.minecraft.util.ProblemReporter
+net.minecraft.util.ProblemReporter$Problem
+net.minecraft.util.ProblemReporter$Collector
+net.minecraft.world.level.chunk.ChunkAccess
+net.minecraft.world.level.chunk.LevelChunkSection
+net.minecraft.world.level.LevelReader
+net.minecraft.world.level.biome.BiomeManager
+net.minecraft.world.level.biome.BiomeResolver
+net.minecraft.server.level.ServerLevel
+net.minecraft.world.level.levelgen.structure.Structure
+net.minecraft.world.level.levelgen.structure.StructureStart
+net.minecraft.world.level.material.Fluids
+net.minecraft.world.level.WorldGenLevel
+net.minecraft.world.level.Level
+net.minecraft.world.level.storage.ValueInput
+net.minecraft.world.level.storage.ValueOutput
