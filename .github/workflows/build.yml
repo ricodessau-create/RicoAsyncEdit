@@ -35,21 +35,19 @@ jobs:
         continue-on-error: true
         run: ./gradlew :worldedit-bukkit:adapters:adapter-26.4:compileJava --no-daemon --console=plain
 
-      - name: List resolved Paper 26.4 artifacts
-        if: always()
-        continue-on-error: true
-        run: |
-          find ~/.gradle -type f -name '*.jar' \( -iname '*paper*' -o -iname '*minecraft*' -o -iname '*server*' \) -size +5M -printf '%s %p\n' | sort -n | tail -20
-
       - name: Dump Paper 26.4 API signatures (diagnostic)
         if: always() && hashFiles('.github/api-dump-classes.txt') != ''
         continue-on-error: true
         run: |
-          CP=$(find ~/.gradle -type f -name '*.jar' \( -iname '*paper*' -o -iname '*minecraft*' -o -iname '*server*' \) -size +5M | tr '\n' ':')
+          CP=$(./gradlew -I .github/printcp.init.gradle :worldedit-bukkit:adapters:adapter-26.4:printCp --no-daemon -q 2>/dev/null | grep '^CPJARS=' | sed 's/^CPJARS=//')
+          echo "classpath entries: $(echo "$CP" | tr ':' '\n' | wc -l)"
+          echo "$CP" | tr ':' '\n' | grep -i -E 'paper|minecraft|server' | head -20
           for c in $(cat .github/api-dump-classes.txt); do
             echo "=== $c"
-            javap -p -cp "$CP" "$c" 2>&1 | head -400
+            javap -p -cp "$CP" "$c" 2>&1 | head -1500
           done
+          echo "=== org.spigotmc classes"
+          for j in $(echo "$CP" | tr ':' '\n' | grep -i -E 'paper|server'); do unzip -l "$j" 2>/dev/null | grep -E 'org/spigotmc/[A-Za-z]*\.class' ; done | head -40
 
       - name: Fail if compile failed
         if: steps.compile.outcome == 'failure'
