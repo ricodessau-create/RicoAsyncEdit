@@ -13,8 +13,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  adapter-26-4:
-    name: Java 25 / adapter-26.4 compile
+  build:
+    name: Java 25 / Gradle build
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -30,25 +30,20 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Compile adapter-26.4
-        id: compile
-        continue-on-error: true
-        run: ./gradlew :worldedit-bukkit:adapters:adapter-26.4:compileJava --no-daemon --console=plain
+      - name: Build all modules and run tests
+        run: ./gradlew clean build --no-daemon --console=plain
 
-      - name: Dump Paper 26.4 API signatures (diagnostic)
-        if: always() && hashFiles('.github/api-dump-classes.txt') != ''
-        continue-on-error: true
-        run: |
-          CP=$(./gradlew -I .github/printcp.init.gradle :worldedit-bukkit:adapters:adapter-26.4:printCp --no-daemon -q 2>/dev/null | grep '^CPJARS=' | sed 's/^CPJARS=//')
-          echo "classpath entries: $(echo "$CP" | tr ':' '\n' | wc -l)"
-          echo "$CP" | tr ':' '\n' | grep -i -E 'paper|minecraft|server' | head -20
-          for c in $(cat .github/api-dump-classes.txt); do
-            echo "=== $c"
-            javap -p -cp "$CP" "$c" 2>&1 | head -1500
-          done
-          echo "=== org.spigotmc classes"
-          for j in $(echo "$CP" | tr ':' '\n' | grep -i -E 'paper|server'); do unzip -l "$j" 2>/dev/null | grep -E 'org/spigotmc/[A-Za-z]*\.class' ; done | head -40
+      - name: Checksums
+        if: success()
+        run: sha256sum worldedit-bukkit/build/libs/*.jar | tee jar-sha256.txt
 
-      - name: Fail if compile failed
-        if: steps.compile.outcome == 'failure'
-        run: exit 1
+      - name: Upload Bukkit plugin artifacts
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bukkit-build
+          path: |
+            worldedit-bukkit/build/libs/*.jar
+            jar-sha256.txt
+          if-no-files-found: error
+          retention-days: 14
