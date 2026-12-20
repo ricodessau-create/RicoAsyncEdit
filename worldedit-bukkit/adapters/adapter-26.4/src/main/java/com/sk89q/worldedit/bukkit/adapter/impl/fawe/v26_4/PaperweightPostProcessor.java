@@ -6,7 +6,6 @@ import com.fastasyncworldedit.core.queue.IBatchProcessor;
 import com.fastasyncworldedit.core.queue.IChunk;
 import com.fastasyncworldedit.core.queue.IChunkGet;
 import com.fastasyncworldedit.core.queue.IChunkSet;
-import com.fastasyncworldedit.core.registry.state.PropertyKey;
 import com.sk89q.worldedit.extent.Extent;
 import com.sk89q.worldedit.world.block.BlockState;
 import com.sk89q.worldedit.world.block.BlockTypes;
@@ -159,12 +158,8 @@ public class PaperweightPostProcessor implements IBatchProcessor {
 
     @SuppressWarnings("deprecation")
     private void addFluid(final ServerLevel serverLevel, final BlockState replacedState, final BlockPos position) {
-        Fluid type;
-        if (replacedState.getBlockType() == BlockTypes.LAVA) {
-            type = (int) replacedState.getState(PropertyKey.LEVEL) == 0 ? Fluids.LAVA : Fluids.FLOWING_LAVA;
-        } else {
-            type = (int) replacedState.getState(PropertyKey.LEVEL) == 0 ? Fluids.WATER : Fluids.FLOWING_WATER;
-        }
+        // Since Minecraft 26.4 source and flowing variants are a single Fluid; the state at the position decides.
+        Fluid type = replacedState.getBlockType() == BlockTypes.LAVA ? Fluids.LAVA : Fluids.WATER;
         serverLevel.scheduleTick(
                 position,
                 type,
