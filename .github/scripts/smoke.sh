@@ -9,7 +9,8 @@ FIFO="$(mktemp -u)"
 mkfifo "$FIFO"
 : > "$LOG"
 
-./gradlew ":runServer-${VERSION}" --no-daemon --console=plain < "$FIFO" > "$LOG" 2>&1 &
+# configure-on-demand (gradle.properties) breaks the runServer-* tasks: they evaluate :worldedit-bukkit lazily
+./gradlew ":runServer-${VERSION}" --no-configure-on-demand --no-daemon --console=plain < "$FIFO" > "$LOG" 2>&1 &
 GRADLE_PID=$!
 exec 3> "$FIFO"
 
