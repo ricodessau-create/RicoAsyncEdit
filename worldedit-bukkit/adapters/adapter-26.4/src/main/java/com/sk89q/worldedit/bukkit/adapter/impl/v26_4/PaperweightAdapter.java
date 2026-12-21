@@ -237,7 +237,8 @@ public final class PaperweightAdapter implements BukkitImplAdapter<Tag> {
             if (dataVersion <= Constants.DATA_VERSION_MC_26_2) {
                 throw new RuntimeException("Force prevent this loading on <=26.2");
             }
-            logger.warning(WRONG_VERSION + "DEBUG-DATA-VERSION=" + dataVersion);
+            logger.warning(WRONG_VERSION);
+            logger.warning("RicoAsyncEdit DEBUG-DATA-VERSION=" + dataVersion);
         }
 
         serverWorldsField = CraftServer.class.getDeclaredField("worlds");
