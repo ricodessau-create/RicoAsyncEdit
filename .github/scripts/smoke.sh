@@ -35,7 +35,9 @@ exec 3>&-
 rm -f "$FIFO"
 
 echo "================ relevant log lines ($VERSION) ================"
-grep -n -i -E 'RicoAsyncEdit|FastAsyncWorldEdit|WorldEdit|adapter|Done \(|Error occurred|Could not load|Exception' "$LOG" | head -80
+grep -n -i -E 'RicoAsyncEdit|FastAsyncWorldEdit|WorldEdit|Done \(|Error occurred|Could not load|Exception|FAILURE|What went wrong|Caused by' "$LOG" | grep -v -E '^[0-9]+:> Task|paperweight' | head -80
+echo "================ last 60 lines of the run ===================="
+tail -60 "$LOG" | cut -c1-300
 echo "================================================================"
 
 fail=0
