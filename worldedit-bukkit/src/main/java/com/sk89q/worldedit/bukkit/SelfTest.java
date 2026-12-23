@@ -104,7 +104,7 @@ final class SelfTest implements Listener {
 
         step("set", () -> {
             try (EditSession s = session(world)) {
-                s.setBlocks(region, BlockTypes.STONE.getDefaultState());
+                s.setBlocks((com.sk89q.worldedit.regions.Region) region, (com.sk89q.worldedit.function.pattern.Pattern) BlockTypes.STONE.getDefaultState());
             }
             try (EditSession s = session(world)) {
                 return s.getBlock(probe).getBlockType() == BlockTypes.STONE;
@@ -122,7 +122,7 @@ final class SelfTest implements Listener {
 
         step("undo", () -> {
             EditSession edit = session(world);
-            edit.setBlocks(region, BlockTypes.GOLD_BLOCK.getDefaultState());
+            edit.setBlocks((com.sk89q.worldedit.regions.Region) region, (com.sk89q.worldedit.function.pattern.Pattern) BlockTypes.GOLD_BLOCK.getDefaultState());
             edit.close();
             try (EditSession s = session(world)) {
                 if (s.getBlock(probe).getBlockType() != BlockTypes.GOLD_BLOCK) {
