@@ -264,6 +264,8 @@ public class WorldEditPlugin extends JavaPlugin {
             }
         }
 
+        SelfTest.registerIfEnabled(this); // CI only, requires env RICO_SELFTEST=1
+
         // Enable metrics
         Metrics m = new Metrics(this, BSTATS_ID);
         // First introduced in build 349, release 2.5.2
